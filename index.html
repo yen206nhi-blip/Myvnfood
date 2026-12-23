@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>越味廚房 - 越南美食精粹與道地食譜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --card-bg: #FFFFFF;
+      --terracotta: #C84B31;
+      --terracotta-dark: #A53821;
+      --turmeric: #E09F3E;
+      --banana-green: #2D6A4F;
+      --banana-light: #E8F3EE;
+      --text-main: #2B2118;
+      --text-muted: #6E5D4F;
+      --border-color: #EAE0D5;
+      --shadow-sm: 0 4px 12px rgba(43, 33, 24, 0.06);
+      --shadow-md: 0 10px 28px rgba(43, 33, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%);
+      color: #FDFBF7;
+      padding: 3.5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--terracotta), var(--turmeric), var(--banana-green));
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: #FDE68A;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      color: #E2ECE9;
+      font-size: 1.05rem;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      max-width: 620px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.95rem 1.25rem 0.95rem 2.9rem;
+      border-radius: 14px;
+      border: none;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text-main);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Filter Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .chip {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .chip.active {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    .chip.fav-toggle.active {
+      background: var(--turmeric);
+      border-color: var(--turmeric);
+      color: #1F160E;
+      font-weight: 700;
+    }
+
+    /* Recipe Grid */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-banner {
+      height: 165px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2rem;
+      user-select: none;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .badge-region {
+      color: var(--banana-green);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-vn-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--banana-green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #22523D;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 20, 14, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-cream);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      border-radius: 22px;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      position: relative;
+      animation: modalIn 0.22s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 2rem 2rem 1.5rem;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .close-modal {
+      background: #F3ECE4;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .modal-content {
+      padding: 1.75rem 2rem 2.25rem;
+    }
+
+    .portion-box {
+      background: var(--banana-light);
+      border: 1px solid #C7E2D6;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .portion-btns {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .portion-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--banana-green);
+      background: #FFFFFF;
+      color: var(--banana-green);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .portion-btn.active {
+      background: var(--banana-green);
+      color: #FFFFFF;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ingredient-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .ingredient-item {
+      background: #FFFFFF;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .ingredient-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--banana-green);
+      cursor: pointer;
+    }
+
+    .ingredient-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .step-item {
+      background: #FFFFFF;
+      padding: 1.1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .chef-tip {
+      background: #FFF8EB;
+      border-left: 4px solid var(--turmeric);
+      padding: 1.1rem 1.25rem;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 1.75rem;
+    }
+
+    .chef-tip strong {
+      color: #9C6615;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: #F5EFE8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .modal-header, .modal-content {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-badge">🌿 越味廚房 · 傳統飲食文化與道地料理指南</div>
+    <h1>越南美食精粹</h1>
+    <p>從北越清甜醇厚的河粉、中越香辣濃郁的順化牛肉粉，到南越酥脆可口的椰香煎餅，帶您一步步在家重現最道地的越南家鄉味。</p>
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="搜尋料理名稱、越南原文或關鍵食材（例如：牛肉、魚露、春捲）..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar">
+      <div class="filter-group" id="regionFilters">
+        <span class="filter-label">地區風味：</span>
+        <button class="chip active" data-region="全部">全部地區</button>
+        <button class="chip" data-region="北越">北越</button>
+        <button class="chip" data-region="中越">中越</button>
+        <button class="chip" data-region="南越">南越</button>
+      </div>
+
+      <div class="filter-group" id="categoryFilters">
+        <span class="filter-label">料理分類：</span>
+        <button class="chip active" data-category="全部">全部料理</button>
+        <button class="chip" data-category="湯麵類">湯麵類</button>
+        <button class="chip" data-category="春捲涼拌">春捲涼拌</button>
+        <button class="chip" data-category="小吃點心">小吃點心</button>
+        <button class="chip" data-category="米飯類">米飯類</button>
+      </div>
+
+      <div class="filter-group">
+        <button class="chip fav-toggle" id="favOnlyBtn">❤️ 我的最愛 (<span id="favCount">0</span>)</button>
+      </div>
+    </section>
+
+    <section class="recipe-grid" id="recipeGrid"></section>
+  </main>
+
+  <!-- Recipe Detail Modal -->
+  <div class="modal-backdrop" id="recipeModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div id="modalSub" class="card-vn-sub"></div>
+          <h2 id="modalTitle" style="font-size: 1.65rem;"></h2>
+          <div id="modalTags" style="margin-top: 0.4rem; display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+        </div>
+        <button class="close-modal" id="closeModalBtn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-content">
+        <p id="modalDesc" style="color: var(--text-muted); margin-bottom: 1.25rem;"></p>
+
+        <div class="portion-box">
+          <div>
+            <strong>🍽️ 份量自動換算</strong>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">點擊人數即可自動調整所有食材比例</div>
+          </div>
+          <div class="portion-btns" id="portionBtns">
+            <button class="portion-btn active" data-mult="1">1 人份</button>
+            <button class="portion-btn" data-mult="2">2 人份</button>
+            <button class="portion-btn" data-mult="4">4 人份</button>
+          </div>
+        </div>
+
+        <h3 class="section-title">🧺 準備食材（點擊可勾選備料）</h3>
+        <ul class="ingredient-list" id="modalIngredients"></ul>
+
+        <h3 class="section-title">👩‍🍳 詳細烹飪步驟</h3>
+        <ol class="step-list" id="modalSteps"></ol>
+
+        <div class="chef-tip">
+          <strong>💡 主廚道地秘訣</strong>
+          <span id="modalTip"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-secondary" id="copyRecipeBtn">📋 複製完整食譜摘要</button>
+          <button class="btn-primary" style="width: auto; padding: 0.7rem 1.4rem;" id="modalFavBtn">❤️ 加入我的最愛</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    越味廚房 · 探索越南三地飲食精粹與家常烹飪藝術
+  </footer>
+
+  <script>
+    const recipes = [
+      {
+        id: "pho-bo",
+        name: "傳統河內牛肉河粉",
+        vnName: "Phở Bò Hà Nội",
+        region: "北越",
+        category: "湯麵類",
+        time: "90 分鐘",
+        difficulty: "中等",
+        emoji: "🍜",
+        bgGradient: "linear-gradient(135deg, #FDE8E0 0%, #F8CBB8 100%)",
+        description: "北越最具代表性的靈魂湯麵，以牛大骨搭配炭烤老薑、洋蔥與八角、肉桂等香料慢火熬煮，湯頭清澈鮮甜，搭配滑順河粉與鮮嫩生熟牛肉片。",
+        ingredients: [
+          { name: "牛大骨（汆燙洗淨）", amount: 500, unit: "克" },
+          { name: "牛腱心或牛腩", amount: 250, unit: "克" },
+          { name: "新鮮沙朗牛肉片", amount: 120, unit: "克" },
+          { name: "乾越南河粉", amount: 150, unit: "克" },
+          { name: "洋蔥（切半烤香）", amount: 1, unit: "顆" },
+          { name: "老薑（拍裂烤香）", amount: 30, unit: "克" },
+          { name: "八角、肉桂棒、草果", amount: 1, unit: "份" },
+          { name: "純釀魚露", amount: 2.5, unit: "大匙" },
+          { name: "冰糖", amount: 10, unit: "克" },
+          { name: "九層塔、蔥花、檸檬角", amount: 1, unit: "份" }
+        ],
+        steps: [
+          "將洋蔥切半、老薑拍裂，放入乾鍋或烤箱炙烤至表面微焦出香氣；八角、肉桂、草果乾炒 1 分鐘喚醒香料風味。",
+          "牛大骨與牛腱冷水下鍋汆燙 5 分鐘去除血水，撈出洗淨後放入湯鍋，加入 1500ml 清水、烤香的洋蔥、老薑與香料包。",
+          "大火煮滾後轉微火慢熬 1.5 小時，期間隨時撈除浮沫保持湯色清澈。撈出熟透的牛腱放涼切片，加入魚露與冰糖調味。",
+          "河粉依包裝說明泡軟燙熟瀝乾放入碗中，鋪上熟牛腱片與生牛肉薄片，淋入滾燙高湯將生牛肉燙至粉嫩，最後撒上蔥花、九層塔與檸檬汁即可享用。"
+        ],
+        tip: "洋蔥與老薑一定要先炙烤至表面微焦，這是河內河粉湯頭帶有獨特煙燻甘甜味、且湯色清澈不混濁的關鍵。"
+      },
+      {
+        id: "banh-mi",
+        name: "招牌烤肉肝醬越南法國麵包",
+        vnName: "Bánh Mì Thịt Nướng",
+        region: "南越",
+        category: "小吃點心",
+        time: "35 分鐘",
+        difficulty: "簡單",
+        emoji: "🥖",
+        bgGradient: "linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)",
+        description: "外皮酥脆輕盈、內裡鬆軟的越式法棍，抹上濃郁法式豬肝醬與蛋黃醬，夾入香茅蜜汁烤豬肉、酸甜白蘿蔔紅蘿蔔絲與新鮮香菜，層次豐富。",
+        ingredients: [
+          { name: "越式法國麵包", amount: 1, unit: "條" },
+          { name: "梅花豬肉片", amount: 150, unit: "克" },
+          { name: "新鮮香茅末", amount: 1, unit: "大匙" },
+          { name: "魚露與蜂蜜", amount: 1.5, unit: "大匙" },
+          { name: "法式豬肝醬", amount: 25, unit: "克" },
+          { name: "越式蛋黃醬（美乃滋）", amount: 1.5, unit: "大匙" },
+          { name: "醃漬白蘿蔔與紅蘿蔔絲", amount: 60, unit: "克" },
+          { name: "小黃瓜長條、香菜、紅辣椒", amount: 1, unit: "份" }
+        ],
+        steps: [
+          "將白蘿蔔與紅蘿蔔切細絲，用少許鹽抓醃 10 分鐘擠乾水分，加入白醋與砂糖拌勻醃漬 20 分鐘成酸甜泡菜。",
+          "梅花豬肉片加入香茅末、蒜末、魚露、蜂蜜與少許黑胡椒醃漬 15 分鐘，以平底鍋或烤箱煎烤至表面焦香全熟。",
+          "將法國麵包放入烤箱回烤 3 分鐘至外殼酥脆，從側面剖開（不切斷）。",
+          "麵包內側均勻抹上蛋黃醬與豬肝醬，依序夾入小黃瓜條、香茅烤豬肉、酸甜蘿蔔絲、香菜與辣椒片即可大口品嚐。"
+        ],
+        tip: "正宗越南法國麵包米漿比例較高，外殼極薄且脆；組裝前務必將麵包回烤 2-3 分鐘，熱脆麵包搭配冰涼泡菜口感最佳。"
+      },
+      {
+        id: "nem-ran",
+        name: "道地越式炸春捲",
+        vnName: "Nem Rán / Chả Giò",
+        region: "北越",
+        category: "春捲涼拌",
+        time: "45 分鐘",
+        difficulty: "中等",
+        emoji: "🌯",
+        bgGradient: "linear-gradient(135deg, #E8F3EE 0%, #C7E2D6 100%)",
+        description: "以米紙包裹豬絞肉、蝦仁、黑木耳、冬粉與紅蘿蔔絲炸至金黃酥脆，搭配生菜、薄荷葉與酸甜魚露蘸醬（Nước Chấm）一同享用，香脆不膩口。",
+        ingredients: [
+          { name: "越式炸春捲專用米紙", amount: 6, unit: "張" },
+          { name: "豬絞肉（肥瘦 3:7）", amount: 120, unit: "克" },
+          { name: "草蝦仁（切碎）", amount: 60, unit: "克" },
+          { name: "泡發黑木耳與冬粉（切碎）", amount: 40, unit: "克" },
+          { name: "紅蘿蔔絲與豆芽菜", amount: 40, unit: "克" },
+          { name: "雞蛋黃", amount: 1, unit: "顆" },
+          { name: "魚露、黑胡椒、紅蔥頭末", amount: 1, unit: "份" },
+          { name: "蘸醬：魚露、檸檬汁、糖、蒜末", amount: 1, unit: "份" }
+        ],
+        steps: [
+          "將豬絞肉、蝦仁碎、黑木耳碎、冬粉段、紅蘿蔔絲放入大碗，加入蛋黃、紅蔥頭末、魚露與黑胡椒攪拌均勻至產生黏性。",
+          "在米紙表面輕刷一層加了少許白醋的清水使其軟化，放上適量餡料，兩側向內折起並緊實捲成圓柱狀。",
+          "油鍋加熱至約 150°C，放入春捲以中小火慢炸約 6-7 分鐘至定型微黃後撈起瀝油；再將油溫升高至 180°C 回炸 1 分鐘至金黃酥脆。",
+          "將魚露、冷開水、砂糖、新鮮檸檬汁以 1 : 3 : 1 : 1 比例調勻，加入蒜末與辣椒末製成酸甜蘸醬，搭配生菜葉包著炸春捲享用。"
+        ],
+        tip: "刷米紙的水中加入幾滴白醋或啤酒，能讓炸出來的米紙外皮更加金黃酥脆，且放涼後依然保持脆度。"
+      },
+      {
+        id: "bun-bo-hue",
+        name: "皇城順化牛肉粉",
+        vnName: "Bún Bò Huế",
+        region: "中越",
+        category: "湯麵類",
+        time: "80 分鐘",
+        difficulty: "進階",
+        emoji: "🍲",
+        bgGradient: "linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%)",
+        description: "源自越南古都順化的宮廷風味名麵，融合香茅清香、蝦醬鮮味與紅蔥辣油的濃烈層次，搭配粗圓米線、牛腱與豬腳，香辣過癮。",
+        ingredients: [
+          { name: "牛腱與豬前腿肉", amount: 300, unit: "克" },
+          { name: "越南粗圓米線", amount: 180, unit: "克" },
+          { name: "新鮮香茅（拍扁切段）", amount: 3, unit: "支" },
+          { name: "越式發酵蝦醬（Mắm Ruốc）", amount: 1, unit: "大匙" },
+          { name: "紅蔥頭末與蒜末", amount: 2, unit: "大匙" },
+          { name: "胭脂樹籽油（或辣椒紅油）", amount: 1.5, unit: "大匙" },
+          { name: "魚露與冰糖", amount: 2, unit: "大匙" },
+          { name: "高麗菜絲、豆芽、檸檬與九層塔", amount: 1, unit: "份" }
+        ],
+        steps: [
+          "越式蝦醬先用半碗溫水調開靜置 10 分鐘，取上層清液備用（避免底部沉澱物影響口感）。",
+          "牛腱與豬肉汆燙洗淨後放入湯鍋，加入拍扁的香茅段、洋蔥與 1500ml 清水熬煮 1 小時至肉質軟嫩，撈出切片。",
+          "熱鍋倒入胭脂樹籽油，爆香紅蔥頭末、蒜末與香茅末，加入辣椒粉炒出紅亮香氣後倒入高湯中，再加入蝦醬清液、魚露與冰糖調味。",
+          "粗米線煮熟瀝乾放入碗中，擺上牛腱片、豬肉片，淋上紅亮香辣的高湯，搭配高麗菜絲、豆芽與檸檬汁享用。"
+        ],
+        tip: "順化牛肉粉一定要使用「粗圓米線」而非扁河粉，才能吸附香茅辣油湯汁；發酵蝦醬則是賦予湯頭靈魂深度的秘密武器。"
+      },
+      {
+        id: "bun-cha",
+        name: "河內炭香烤肉米線",
+        vnName: "Bún Chả Hà Nội",
+        region: "北越",
+        category: "春捲涼拌",
+        time: "40 分鐘",
+        difficulty: "簡單",
+        emoji: "🥢",
+        bgGradient: "linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%)",
+        description: "將焦香四溢的炭烤五花肉片與手打豬肉丸浸泡在溫熱的酸甜魚露湯汁中，搭配冰涼細米線、紫蘇與新鮮香草，清爽與濃郁完美平衡。",
+        ingredients: [
+          { name: "帶皮五花肉（切薄片）", amount: 150, unit: "克" },
+          { name: "豬絞肉（製成肉丸）", amount: 120, unit: "克" },
+          { name: "越南細米線", amount: 160, unit: "克" },
+          { name: "紅蔥頭末、蒜末、香茅末", amount: 2, unit: "大匙" },
+          { name: "魚露、蠔油、焦糖色（或老抽）", amount: 2, unit: "大匙" },
+          { name: "青木瓜片（或白蘿蔔薄片）", amount: 60, unit: "克" },
+          { name: "蘸湯：魚露、白醋、砂糖、溫水", amount: 1, unit: "份" },
+          { name: "紫蘇葉、薄荷葉、生菜", amount: 1, unit: "份" }
+        ],
+        steps: [
+          "五花肉片與豬絞肉分別加入紅蔥頭末、蒜末、魚露、蠔油、蜂蜜與黑胡椒抓醃 20 分鐘；將豬絞肉捏成扁圓形肉餅。",
+          "使用炭火烤網或氣炸鍋（200°C 約 12 分鐘）將五花肉片與豬肉餅烤至邊緣微焦、油脂逼出。",
+          "將魚露、白醋、砂糖與溫開水調成溫熱的酸甜蘸湯，放入青木瓜薄片浸泡。",
+          "將烤好的五花肉與肉餅直接放入溫熱的蘸湯碗中，食用時夾取冷米線與新鮮香草浸入湯汁中一同入口。"
+        ],
+        tip: "正宗吃法是將烤肉直接泡在溫熱的魚露湯碗裡，讓炭烤油脂融入酸甜湯汁中，再用米線沾著吃，風味最為道地。"
+      },
+      {
+        id: "banh-xeo",
+        name: "南越香脆椰香煎餅",
+        vnName: "Bánh Xèo Miền Tây",
+        region: "南越",
+        category: "小吃點心",
+        time: "35 分鐘",
+        difficulty: "中等",
+        emoji: "🌮",
+        bgGradient: "linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%)",
+        description: "「Xèo」源自麵糊倒入熱鍋發出的滋滋聲響！金黃薄脆的薑黃椰奶餅皮包覆鮮蝦、五花肉與清脆豆芽，用大葉生菜包裹蘸魚露品嚐。",
+        ingredients: [
+          { name: "在來米粉（粘米粉）", amount: 120, unit: "克" },
+          { name: "無糖椰奶", amount: 100, unit: "毫升" },
+          { name: "清水（或原味氣泡水）", amount: 150, unit: "毫升" },
+          { name: "薑黃粉與蔥花", amount: 1, unit: "小匙" },
+          { name: "鮮蝦仁（去腸泥）", amount: 100, unit: "克" },
+          { name: "五花肉薄片", amount: 80, unit: "克" },
+          { name: "新鮮綠豆芽", amount: 100, unit: "克" },
+          { name: "大葉生菜、九層塔與酸甜魚露", amount: 1, unit: "份" }
+        ],
+        steps: [
+          "將米粉、薑黃粉、少許鹽混合，倒入椰奶與氣泡水攪拌成滑順無顆粒的稀麵糊，加入蔥花靜置 15 分鐘。",
+          "平底鍋加少許油燒熱，先放入五花肉片與蝦仁炒香至八分熟。",
+          "轉中小火，舀入一大勺麵糊並迅速轉動鍋身，讓麵糊攤成極薄的圓餅狀；在餅皮一側放上大量豆芽菜，蓋上鍋蓋燜煎 2 分鐘。",
+          "打開鍋蓋，沿鍋邊淋少許油再煎 1 分鐘至餅皮邊緣金黃翹起、酥脆如紙，對折盛盤，剪成小塊後用生菜包著蘸魚露享用。"
+        ],
+        tip: "麵糊中用氣泡水或啤酒取代部分清水，並將餅皮攤得越薄越好，煎出來的餅皮才會呈現蕾絲般的酥脆質感。"
+      },
+      {
+        id: "com-tam",
+        name: "西貢炭烤豬排碎米飯",
+        vnName: "Cơm Tấm Sườn Bì Chả",
+        region: "南越",
+        category: "米飯類",
+        time: "45 分鐘",
+        difficulty: "簡單",
+        emoji: "🍛",
+        bgGradient: "linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%)",
+        description: "胡志明市（西貢）街頭最經典的國民美食！香茅蜜汁炭烤里肌豬排搭配香氣撲鼻的青蔥油碎米飯、荷包蛋與越式魚露醬汁，飽足感十足。",
+        ingredients: [
+          { name: "帶骨豬里肌肉排（拍鬆）", amount: 200, unit: "克" },
+          { name: "碎米（或泰國香米）", amount: 150, unit: "克" },
+          { name: "香茅末、蒜末、紅蔥頭末", amount: 2, unit: "大匙" },
+          { name: "煉乳（或蜂蜜）、魚露、蠔油", amount: 2, unit: "大匙" },
+          { name: "雞蛋", amount: 1, unit: "顆" },
+          { name: "青蔥末與熱油（蔥油）", amount: 2, unit: "大匙" },
+          { name: "小黃瓜片、番茄片、酸甜蘿蔔絲", amount: 1, unit: "份" },
+          { name: "濃郁版越式甜魚露醬汁", amount: 3, unit: "大匙" }
+        ],
+        steps: [
+          "豬排用刀背拍鬆斷筋，加入香茅末、蒜末、紅蔥頭末、魚露、蠔油與煉乳抓勻，冷藏醃漬 30 分鐘以上。",
+          "將米洗淨煮熟；同時將熱油淋在加了少許鹽的青蔥末上製成翠綠蔥油。",
+          "平底鍋或烤箱將醃好的豬排煎烤至表面焦糖化、香氣四溢；另煎一顆半熟太陽蛋。",
+          "將米飯盛盤淋上青蔥油，擺上炭烤豬排、太陽蛋、小黃瓜片、番茄片與酸甜蘿蔔絲，淋上甜魚露醬汁即可享用。"
+        ],
+        tip: "醃豬排時加入少許「煉乳」取代部分糖，不僅能讓肉質更軟嫩，高溫煎烤時還會散發迷人的焦糖奶香。"
+      },
+      {
+        id: "ca-phe-sua-da",
+        name: "正宗越式煉乳冰滴咖啡",
+        vnName: "Cà Phê Sữa Đá",
+        region: "南越",
+        category: "小吃點心",
+        time: "15 分鐘",
+        difficulty: "簡單",
+        emoji: "🧋",
+        bgGradient: "linear-gradient(135deg, #EFEBE9 0%, #D7CCC8 100%)",
+        description: "深烘焙羅布斯塔咖啡豆透過傳統鋁製滴漏壺（Phin）緩慢萃取，濃烈醇厚的咖啡液滴入杯底香甜煉乳中，攪拌後倒入滿杯碎冰，醇苦回甘。",
+        ingredients: [
+          { name: "越南深焙咖啡粉（中粗研磨）", amount: 20, unit: "克" },
+          { name: "香甜煉乳", amount: 25, unit: "毫升" },
+          { name: "92°C 熱開水", amount: 100, unit: "毫升" },
+          { name: "碎冰塊", amount: 1, unit: "滿杯" }
+        ],
+        steps: [
+          "在耐熱玻璃杯底部倒入約 2 公分高的香甜煉乳，將傳統越南滴漏壺架在杯口上。",
+          "將越南咖啡粉倒入滴漏壺中輕輕搖平，放上內部壓板並輕壓（切勿壓太緊以免滴不出來）。",
+          "先倒入約 20ml 熱水潤濕咖啡粉（悶蒸 30 秒），再注滿剩餘 80ml 熱水並蓋上壺蓋，靜待 5-7 分鐘讓咖啡緩慢滴完。",
+          "移開滴漏壺，用長柄匙將熱咖啡與杯底煉乳徹底攪拌均勻，最後倒入裝滿碎冰的玻璃杯中即可享用。"
+        ],
+        tip: "悶蒸 30 秒是萃取出濃郁油脂（Crema）的關鍵；若喜歡奶香更濃厚，可將攪拌後的咖啡液搖出細緻泡沫再倒冰。"
+      }
+    ];
+
+    // State
+    let selectedRegion = "全部";
+    let selectedCategory = "全部";
+    let searchQuery = "";
+    let showFavOnly = false;
+    let favorites = JSON.parse(localStorage.getItem("vn_food_favs") || "[]");
+    let currentRecipe = null;
+    let currentMultiplier = 1;
+
+    // DOM Elements
+    const recipeGrid = document.getElementById("recipeGrid");
+    const searchInput = document.getElementById("searchInput");
+    const favCountEl = document.getElementById("favCount");
+    const favOnlyBtn = document.getElementById("favOnlyBtn");
+    const modal = document.getElementById("recipeModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function updateFavCount() {
+      favCountEl.textContent = favorites.length;
+    }
+
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem("vn_food_favs", JSON.stringify(favorites));
+      updateFavCount();
+      renderRecipes();
+      if (currentRecipe && currentRecipe.id === id) {
+        updateModalFavButton();
+      }
+    }
+
+    function renderRecipes() {
+      const filtered = recipes.filter(r => {
+        const matchRegion = selectedRegion === "全部" || r.region === selectedRegion;
+        const matchCat = selectedCategory === "全部" || r.category === selectedCategory;
+        const matchFav = !showFavOnly || favorites.includes(r.id);
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          r.name.toLowerCase().includes(q) ||
+          r.vnName.toLowerCase().includes(q) ||
+          r.description.toLowerCase().includes(q) ||
+          r.ingredients.some(i => i.name.toLowerCase().includes(q));
+        return matchRegion && matchCat && matchFav && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        recipeGrid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 3rem; margin-bottom: 0.75rem;">🍲</div>
+            <h3>找不到符合條件的越南料理</h3>
+            <p>請嘗試切換其他地區、分類，或清除搜尋關鍵字。</p>
+          </div>
+        `;
+        return;
+      }
+
+      recipeGrid.innerHTML = filtered.map(r => {
+        const isFav = favorites.includes(r.id);
+        return `
+          <article class="card">
+            <div class="card-banner" style="background: ${r.bgGradient};">
+              <div class="card-badges">
+                <span class="badge badge-region">${r.region}</span>
+                <span class="badge">${r.category}</span>
+              </div>
+              <button class="fav-btn" onclick="toggleFavorite('${r.id}', event)" title="加入或移除最愛">
+                ${isFav ? "❤️" : "🤍"}
+              </button>
+              <span>${r.emoji}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-vn-sub">${r.vnName}</div>
+              <h3 class="card-title">${r.name}</h3>
+              <p class="card-desc">${r.description}</p>
+              <div class="card-meta">
+                <span>⏱️ ${r.time}</span>
+                <span>📊 難度：${r.difficulty}</span>
+              </div>
+              <button class="btn-primary" onclick="openRecipeModal('${r.id}')">查看詳細食譜與作法</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function formatAmount(val) {
+      const num = Math.round(val * 10) / 10;
+      return Number.isInteger(num) ? num : num.toFixed(1);
+    }
+
+    function renderIngredients() {
+      if (!currentRecipe) return;
+      const listEl = document.getElementById("modalIngredients");
+      listEl.innerHTML = currentRecipe.ingredients.map((item, idx) => {
+        const scaled = formatAmount(item.amount * currentMultiplier);
+        return `
+          <li class="ingredient-item" onclick="this.classList.toggle('checked'); const cb = this.querySelector('input'); cb.checked = !cb.checked;">
+            <input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked');" />
+            <span><strong>${item.name}</strong>：${scaled} ${item.unit}</span>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function updateModalFavButton() {
+      const btn = document.getElementById("modalFavBtn");
+      const isFav = favorites.includes(currentRecipe.id);
+      btn.textContent = isFav ? "💔 從我的最愛移除" : "❤️ 加入我的最愛";
+    }
+
+    function openRecipeModal(id) {
+      currentRecipe = recipes.find(r => r.id === id);
+      if (!currentRecipe) return;
+
+      currentMultiplier = 1;
+      document.querySelectorAll(".portion-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mult === "1");
+      });
+
+      document.getElementById("modalSub").textContent = currentRecipe.vnName;
+      document.getElementById("modalTitle").textContent = `${currentRecipe.emoji} ${currentRecipe.name}`;
+      document.getElementById("modalDesc").textContent = currentRecipe.description;
+      document.getElementById("modalTags").innerHTML = `
+        <span class="badge badge-region">${currentRecipe.region}</span>
+        <span class="badge">${currentRecipe.category}</span>
+        <span class="badge">⏱️ ${currentRecipe.time}</span>
+        <span class="badge">📊 難度：${currentRecipe.difficulty}</span>
+      `;
+
+      renderIngredients();
+
+      document.getElementById("modalSteps").innerHTML = currentRecipe.steps.map((step, idx) => `
+        <li class="step-item">
+          <div class="step-num">${idx + 1}</div>
+          <div>${step}</div>
+        </li>
+      `).join("");
+
+      document.getElementById("modalTip").textContent = currentRecipe.tip;
+      updateModalFavButton();
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#regionFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#regionFilters .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRegion = btn.dataset.region;
+        renderRecipes();
+      });
+    });
+
+    document.querySelectorAll("#categoryFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryFilters .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.category;
+        renderRecipes();
+      });
+    });
+
+    favOnlyBtn.addEventListener("click", () => {
+      showFavOnly = !showFavOnly;
+      favOnlyBtn.classList.toggle("active", showFavOnly);
+      renderRecipes();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderRecipes();
+    });
+
+    document.querySelectorAll(".portion-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".portion-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMultiplier = Number(btn.dataset.mult);
+        renderIngredients();
+      });
+    });
+
+    document.getElementById("modalFavBtn").addEventListener("click", () => {
+      if (currentRecipe) toggleFavorite(currentRecipe.id);
+    });
+
+    document.getElementById("copyRecipeBtn").addEventListener("click", () => {
+      if (!currentRecipe) return;
+      const ingText = currentRecipe.ingredients
+        .map(i => `- ${i.name}：${formatAmount(i.amount * currentMultiplier)} ${i.unit}`)
+        .join("\n");
+      const stepText = currentRecipe.steps
+        .map((s, idx) => `${idx + 1}. ${s}`)
+        .join("\n");
+      const summary = `【${currentRecipe.name} (${currentRecipe.vnName})】\n份量：${currentMultiplier} 人份 | 時間：${currentRecipe.time}\n\n食材清單：\n${ingText}\n\n烹飪步驟：\n${stepText}\n\n主廚秘訣：${currentRecipe.tip}`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        const btn = document.getElementById("copyRecipeBtn");
+        const orig = btn.textContent;
+        btn.textContent = "✅ 已複製食譜摘要！";
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    // Init
+    updateFavCount();
+    renderRecipes();
+  </script>
+</body>
+</html>
